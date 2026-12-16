@@ -1,0 +1,76 @@
+# Fixed 64-6-10 INT8 MLP. Only general RV32 subset operations are used.
+# W1=0, W2=384, B1=448, B2=472; input=1024, hidden=1088.
+# Accumulators=1104, logits=1136, predicted class=1180.
+addi x8,x0,0
+addi x12,x0,448
+addi x13,x0,1088
+addi x24,x0,1104
+addi x6,x0,6
+addi x19,x0,127
+hidden_neuron:
+lw x5,0(x12)
+addi x9,x0,1024
+addi x7,x0,64
+hidden_dot:
+lbu x10,0(x9)
+lb x11,0(x8)
+mul x10,x10,x11
+add x5,x5,x10
+addi x9,x9,1
+addi x8,x8,1
+addi x7,x7,-1
+bne x7,x0,hidden_dot
+sw x5,0(x24)
+blt x5,x0,hidden_zero
+addi x5,x5,32
+srai x5,x5,6
+bge x19,x5,hidden_store
+addi x5,x0,127
+jal x0,hidden_store
+hidden_zero:
+addi x5,x0,0
+hidden_store:
+sb x5,0(x13)
+addi x13,x13,1
+addi x24,x24,4
+addi x12,x12,4
+addi x6,x6,-1
+bne x6,x0,hidden_neuron
+addi x8,x0,384
+addi x12,x0,472
+addi x13,x0,1136
+addi x6,x0,10
+output_neuron:
+lw x5,0(x12)
+addi x9,x0,1088
+addi x7,x0,6
+output_dot:
+lbu x10,0(x9)
+lb x11,0(x8)
+mul x10,x10,x11
+add x5,x5,x10
+addi x9,x9,1
+addi x8,x8,1
+addi x7,x7,-1
+bne x7,x0,output_dot
+sw x5,0(x13)
+addi x13,x13,4
+addi x12,x12,4
+addi x6,x6,-1
+bne x6,x0,output_neuron
+addi x8,x0,1136
+lw x22,0(x8)
+addi x23,x0,0
+addi x6,x0,1
+addi x7,x0,10
+argmax:
+addi x8,x8,4
+lw x5,0(x8)
+bge x22,x5,keep_best
+add x22,x5,x0
+add x23,x6,x0
+keep_best:
+addi x6,x6,1
+bne x6,x7,argmax
+sw x23,1180(x0)
+ebreak

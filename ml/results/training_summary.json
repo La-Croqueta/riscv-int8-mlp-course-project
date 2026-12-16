@@ -1,0 +1,30 @@
+{
+  "seed": 3700,
+  "shape": [
+    64,
+    6,
+    10
+  ],
+  "dataset": "sklearn.datasets.load_digits (8x8, 10 classes)",
+  "dataset_source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+  "checkpoint_epoch": 300,
+  "epochs_executed": 500,
+  "fp32_test_correct": 343,
+  "int8_test_correct": 342,
+  "fp32_test_accuracy": 0.9527777777777777,
+  "int8_test_accuracy": 0.95,
+  "fp32_parameter_bytes": 1840,
+  "int8_weight_and_int32_bias_bytes": 508,
+  "rtl_sample_count": 12,
+  "rtl_selection": "First held-out sample of each true class, followed by first two unused held-out samples; no filtering by correctness",
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.5.4"
+  },
+  "split_sizes": {
+    "train": 1149,
+    "validation": 288,
+    "test": 360
+  }
+}

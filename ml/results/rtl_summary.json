@@ -1,0 +1,146 @@
+{
+  "rtl_cases_passed": 24,
+  "rtl_samples": 12,
+  "rtl_classification_correct": 12,
+  "hidden_accumulators_activations_and_logits_exact": true,
+  "whole_test_fp32_accuracy": 0.9527777777777777,
+  "whole_test_int8_accuracy": 0.95,
+  "total_mul_cycles": 138474,
+  "total_software_cycles": 390006,
+  "aggregate_cycle_ratio": 2.8164565189132977,
+  "interpretation": "Ratio compares software multiply and generic combinational MUL in the same functional cycle model; it is not a quantization-only speedup or measured FPGA latency.",
+  "samples": [
+    {
+      "sample": 0,
+      "dataset_index": 877,
+      "label": 0,
+      "prediction": 0,
+      "mul_cycles": 11538,
+      "software_cycles": 32499,
+      "cycle_ratio": 2.8166926677067083,
+      "mul_instructions": 3773,
+      "software_instructions": 17684
+    },
+    {
+      "sample": 1,
+      "dataset_index": 647,
+      "label": 1,
+      "prediction": 1,
+      "mul_cycles": 11540,
+      "software_cycles": 32501,
+      "cycle_ratio": 2.816377816291161,
+      "mul_instructions": 3777,
+      "software_instructions": 17688
+    },
+    {
+      "sample": 2,
+      "dataset_index": 1472,
+      "label": 2,
+      "prediction": 2,
+      "mul_cycles": 11542,
+      "software_cycles": 32503,
+      "cycle_ratio": 2.8160630739906427,
+      "mul_instructions": 3781,
+      "software_instructions": 17692
+    },
+    {
+      "sample": 3,
+      "dataset_index": 193,
+      "label": 3,
+      "prediction": 3,
+      "mul_cycles": 11540,
+      "software_cycles": 32501,
+      "cycle_ratio": 2.816377816291161,
+      "mul_instructions": 3781,
+      "software_instructions": 17692
+    },
+    {
+      "sample": 4,
+      "dataset_index": 64,
+      "label": 4,
+      "prediction": 4,
+      "mul_cycles": 11536,
+      "software_cycles": 32497,
+      "cycle_ratio": 2.817007628294036,
+      "mul_instructions": 3773,
+      "software_instructions": 17684
+    },
+    {
+      "sample": 5,
+      "dataset_index": 1054,
+      "label": 5,
+      "prediction": 5,
+      "mul_cycles": 11540,
+      "software_cycles": 32501,
+      "cycle_ratio": 2.816377816291161,
+      "mul_instructions": 3777,
+      "software_instructions": 17688
+    },
+    {
+      "sample": 6,
+      "dataset_index": 680,
+      "label": 6,
+      "prediction": 6,
+      "mul_cycles": 11538,
+      "software_cycles": 32499,
+      "cycle_ratio": 2.8166926677067083,
+      "mul_instructions": 3775,
+      "software_instructions": 17686
+    },
+    {
+      "sample": 7,
+      "dataset_index": 1501,
+      "label": 7,
+      "prediction": 7,
+      "mul_cycles": 11542,
+      "software_cycles": 32503,
+      "cycle_ratio": 2.8160630739906427,
+      "mul_instructions": 3783,
+      "software_instructions": 17694
+    },
+    {
+      "sample": 8,
+      "dataset_index": 945,
+      "label": 8,
+      "prediction": 8,
+      "mul_cycles": 11540,
+      "software_cycles": 32501,
+      "cycle_ratio": 2.816377816291161,
+      "mul_instructions": 3779,
+      "software_instructions": 17690
+    },
+    {
+      "sample": 9,
+      "dataset_index": 535,
+      "label": 9,
+      "prediction": 9,
+      "mul_cycles": 11540,
+      "software_cycles": 32501,
+      "cycle_ratio": 2.816377816291161,
+      "mul_instructions": 3781,
+      "software_instructions": 17692
+    },
+    {
+      "sample": 10,
+      "dataset_index": 1150,
+      "label": 8,
+      "prediction": 8,
+      "mul_cycles": 11540,
+      "software_cycles": 32501,
+      "cycle_ratio": 2.816377816291161,
+      "mul_instructions": 3783,
+      "software_instructions": 17694
+    },
+    {
+      "sample": 11,
+      "dataset_index": 764,
+      "label": 7,
+      "prediction": 7,
+      "mul_cycles": 11538,
+      "software_cycles": 32499,
+      "cycle_ratio": 2.8166926677067083,
+      "mul_instructions": 3781,
+      "software_instructions": 17692
+    }
+  ]
+}
